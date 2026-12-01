@@ -27,8 +27,8 @@ Changelog = "https://github.com/AllenNeuralDynamics/aind-codeocean-dispatch/blob
 
 [project.optional-dependencies]
 diagnostics = [
-    "aind-code-ocean-pipeline-utils[diagnostics]>=0.10.0,<1",
-    "aind-diagnostics>=0.2.0,<1",
+    "aind-code-ocean-pipeline-utils[diagnostics]>=0.10.0",
+    "aind-diagnostics>=0.2.0",
 ]
 
 [dependency-groups]
@@ -40,8 +40,8 @@ dev = [
     "pytest-cov",
     "ruff",
     "interrogate",
-    "aind-diagnostics>=0.2.0,<1",
-    "aind-code-ocean-pipeline-utils[diagnostics]>=0.10.0,<1",
+    "aind-diagnostics>=0.2.0",
+    "aind-code-ocean-pipeline-utils[diagnostics]>=0.10.0",
 ]
 jupyter = [{ include-group = "dev" }, "ipykernel", "pip"]
 

@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -66,16 +66,16 @@ types = [
 [package.metadata]
 requires-dist = [
     { name = "aind-code-ocean-pipeline-utils", specifier = ">=0.7.1" },
-    { name = "aind-code-ocean-pipeline-utils", extras = ["diagnostics"], marker = "extra == 'diagnostics'", specifier = ">=0.10.0,<1" },
-    { name = "aind-diagnostics", marker = "extra == 'diagnostics'", specifier = ">=0.2.0,<1" },
+    { name = "aind-code-ocean-pipeline-utils", extras = ["diagnostics"], marker = "extra == 'diagnostics'", specifier = ">=0.10.0" },
+    { name = "aind-diagnostics", marker = "extra == 'diagnostics'", specifier = ">=0.2.0" },
     { name = "codeocean", specifier = ">=0.13" },
 ]
 provides-extras = ["diagnostics"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "aind-code-ocean-pipeline-utils", extras = ["diagnostics"], specifier = ">=0.10.0,<1" },
-    { name = "aind-diagnostics", specifier = ">=0.2.0,<1" },
+    { name = "aind-code-ocean-pipeline-utils", extras = ["diagnostics"], specifier = ">=0.10.0" },
+    { name = "aind-diagnostics", specifier = ">=0.2.0" },
     { name = "codespell" },
     { name = "interrogate" },
     { name = "mypy" },
@@ -84,8 +84,8 @@ dev = [
     { name = "ruff" },
 ]
 jupyter = [
-    { name = "aind-code-ocean-pipeline-utils", extras = ["diagnostics"], specifier = ">=0.10.0,<1" },
-    { name = "aind-diagnostics", specifier = ">=0.2.0,<1" },
+    { name = "aind-code-ocean-pipeline-utils", extras = ["diagnostics"], specifier = ">=0.10.0" },
+    { name = "aind-diagnostics", specifier = ">=0.2.0" },
     { name = "codespell" },
     { name = "interrogate" },
     { name = "ipykernel" },
