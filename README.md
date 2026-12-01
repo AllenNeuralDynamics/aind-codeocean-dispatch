@@ -123,3 +123,37 @@ Setup, checks, tests and conventions are in [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Worker diagnostics
+
+Install `aind-codeocean-dispatch[diagnostics]` when workers emit structured
+failure artifacts. The extra uses `aind-diagnostics` for the report contract and
+`aind-code-ocean-pipeline-utils` for the shared artifact namespace.
+
+```python
+from aind_codeocean_dispatch import raise_for_failures, run_jobs
+from aind_codeocean_dispatch.diagnostics import diagnose_outcome
+
+outcomes = run_jobs(client, jobs)
+outcomes = [diagnose_outcome(client, item, stage="ephys", unit=item.job.label) for item in outcomes]
+raise_for_failures(outcomes)
+```
+
+Supply the stage and unit that the worker used when saving its report; the
+dispatcher does not infer capsule-specific parameter names. `diagnose_outcome`
+adds `diagnostic_report` and a readable explanation to failed outcomes while
+preserving their status, failure classification, and capture state. Successful
+outcomes are unchanged. `DispatchFailed` combines attached reports and retains
+the individual failures for per-worker facts and provenance.
+
+`worker_failure` reads the small failure header and then its namespaced report.
+It bounds downloads, validates the common schema and causal graph, accepts new
+domain codes, and keeps the producer's summary when full evidence is missing,
+malformed, or larger than 2 MiB. It returns `None` when no usable header exists,
+so callers can retain their fallback for older workers. Result-file errors
+cannot replace the original computation failure, and signed download URLs are
+never included in the returned explanation.
+
+For other required JSON artifacts, `result_json` provides the same bounded
+reader but propagates retrieval errors. Domain facts such as manifest coverage
+remain the caller's responsibility.

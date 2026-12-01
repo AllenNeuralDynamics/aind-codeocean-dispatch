@@ -25,9 +25,24 @@ Repository = "https://github.com/AllenNeuralDynamics/aind-codeocean-dispatch/"
 Issues = "https://github.com/AllenNeuralDynamics/aind-codeocean-dispatch/issues"
 Changelog = "https://github.com/AllenNeuralDynamics/aind-codeocean-dispatch/blob/main/CHANGELOG.md"
 
+[project.optional-dependencies]
+diagnostics = [
+    "aind-code-ocean-pipeline-utils[diagnostics]>=0.9.0,<1",
+    "aind-diagnostics>=0.1.0,<1",
+]
+
 [dependency-groups]
 types = ["mypy"]
-dev = [{ include-group = "types" }, "codespell", "pytest", "pytest-cov", "ruff", "interrogate"]
+dev = [
+    { include-group = "types" },
+    "codespell",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "interrogate",
+    "aind-diagnostics>=0.1.0,<1",
+    "aind-code-ocean-pipeline-utils[diagnostics]>=0.9.0,<1",
+]
 jupyter = [{ include-group = "dev" }, "ipykernel", "pip"]
 
 [tool.hatch.build.targets.wheel]
