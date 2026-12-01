@@ -127,8 +127,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Worker diagnostics
 
 Install `aind-codeocean-dispatch[diagnostics]` when workers emit structured
-failure artifacts. The extra uses `aind-diagnostics` for the report contract and
-`aind-code-ocean-pipeline-utils` for the shared artifact namespace.
+failure artifacts. The extra uses `aind-diagnostics>=0.2.0` for the report contract
+and `aind-code-ocean-pipeline-utils>=0.10.0` for the shared artifact namespace.
 
 Optional reporting dependencies load when the reporting helpers are used, so
 importing the module also works with the base installation.
