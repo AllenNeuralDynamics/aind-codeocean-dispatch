@@ -140,6 +140,7 @@ class Outcome:
     error: str | None = None
     failure: Failure | None = None
     resumed: bool = False
+    diagnostic_report: dict[str, Any] | None = None
 
     @property
     def ok(self) -> bool:
@@ -160,6 +161,14 @@ class DispatchFailed(RuntimeError):
         lines = [f"{len(self.failures)} job(s) failed:"]
         lines += [f"  {o.job.label}: {o.error}" for o in self.failures]
         super().__init__("\n".join(lines))
+        reports = [outcome.diagnostic_report for outcome in self.failures if outcome.diagnostic_report is not None]
+        if reports:
+            try:
+                from aind_diagnostics import combined_report
+
+                self.diagnostic_report = combined_report(reports)
+            except (ImportError, ValueError, TypeError, KeyError, RecursionError):
+                logger.warning("Could not combine worker diagnostics; original dispatch failure is retained")
 
 
 class DispatchInterrupted(GracefulExit):
