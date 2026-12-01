@@ -12,8 +12,6 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 import requests
-from aind_code_ocean_pipeline_utils.failure_reporting import diagnostic_path, safe_text
-from aind_diagnostics import validate_report
 from codeocean.error import Error as CodeOceanError
 
 from .runner import Outcome
@@ -63,6 +61,9 @@ def worker_diagnostic_report(
     client: Any, computation_id: str, stage: str, unit: str | None, failure: dict[str, Any]
 ) -> dict[str, Any] | None:
     """Prefer full evidence, retaining a valid summary when detail is unavailable."""
+    from aind_code_ocean_pipeline_utils.failure_reporting import diagnostic_path
+    from aind_diagnostics import validate_report
+
     packet = failure.get("diagnostic_summary")
     if not isinstance(packet, dict):
         return None
@@ -87,6 +88,8 @@ def worker_failure(client: Any, computation_id: str, stage: str, unit: str | Non
     redirect the orchestrator to an unrelated result file. Callers retain their
     existing fallback for older workers with no structured artifacts.
     """
+    from aind_code_ocean_pipeline_utils.failure_reporting import diagnostic_path, safe_text
+
     try:
         filename = (diagnostic_path(stage, unit) / "failure.json").as_posix()
         failure = result_json(client, computation_id, filename, FAILURE_LIMIT)

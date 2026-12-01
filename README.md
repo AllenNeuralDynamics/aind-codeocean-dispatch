@@ -130,6 +130,9 @@ Install `aind-codeocean-dispatch[diagnostics]` when workers emit structured
 failure artifacts. The extra uses `aind-diagnostics` for the report contract and
 `aind-code-ocean-pipeline-utils` for the shared artifact namespace.
 
+Optional reporting dependencies load when the reporting helpers are used, so
+importing the module also works with the base installation.
+
 ```python
 from aind_codeocean_dispatch import raise_for_failures, run_jobs
 from aind_codeocean_dispatch.diagnostics import diagnose_outcome
